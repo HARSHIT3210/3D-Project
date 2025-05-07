@@ -4,7 +4,7 @@ Command: npx gltfjsx@6.5.3 optimized-room.glb
 */
 
 import React, { useRef } from "react";
-import { useGLTF, useTexture } from "@react-three/drei";
+import { useGLTF } from "@react-three/drei";
 import { EffectComposer, SelectiveBloom } from "@react-three/postprocessing";
 import { BlendFunction } from "postprocessing";
 import * as THREE from "three";
@@ -12,14 +12,13 @@ import * as THREE from "three";
 export function Room(props) {
   const { nodes, materials } = useGLTF("/models/optimized-room.glb");
   const screensRef = useRef();
-  const matcapTexture = useTexture("/images/textures/mat1.png");
 
   const curtainMaterial = new THREE.MeshPhongMaterial({
-    color: "#d90429",
+    color: "#E41C08",
   });
 
   const bodyMaterial = new THREE.MeshPhongMaterial({
-    map: matcapTexture,
+    color: "#FF29C1"
   });
 
   const tableMaterial = new THREE.MeshPhongMaterial({

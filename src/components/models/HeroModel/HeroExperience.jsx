@@ -33,6 +33,7 @@ const HeroExperience = () => {
           rotation={[0, -Math.PI / 4, 0]}
         >
           <Room />
+          {/* <PYModel/> */}
         </group>
       </Suspense>
     </Canvas>

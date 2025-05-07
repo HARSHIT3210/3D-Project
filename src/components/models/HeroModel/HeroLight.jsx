@@ -24,7 +24,7 @@ const HeroLights = () => (
       angle={0.4}
       penumbra={1}
       intensity={60}
-      color="#9d4edd"
+      color="pink"
     />
     {/* area light for soft moody fill */}
     <primitive

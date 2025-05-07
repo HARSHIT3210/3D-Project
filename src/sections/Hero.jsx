@@ -3,20 +3,37 @@ import gsap from "gsap";
 import Button from "../components/Button";
 import { words } from "../constants";
 import HeroExperience from "../components/models/HeroModel/HeroExperience";
+import { AnimatedCounter } from "../components/AnimatedCounter";
+import SolarExperience from "../components/models/solarModel/SolarExperience";
+import DragonExperience from "../components/models/DragonModel/DragonExperience";
 
 const Hero = () => {
   useGSAP(() => {
     gsap.fromTo(
       ".hero-text h1",
-      { y: 50, opacity: 0 },
+      { y: 0, opacity: 0 },
       { y: 0, opacity: 1, stagger: 0.2, duration: 1, ease: "power2.inOut" }
     );
   });
 
+  const handleMouseDown = (e) => {
+    e.currentTarget.classList.add("cursor-grabbing");
+    e.currentTarget.classList.remove("cursor-grab");
+  };
+
+  const handleMouseUp = (e) => {
+    e.currentTarget.classList.add("cursor-grab");
+    e.currentTarget.classList.remove("cursor-grabbing");
+  };
+
   return (
-    <section id="hero" className="relative overflow-hidden">
-      <div className="absolute top-0 left-0 z-10">
-        <img src="/images/bg.png" alt="" />
+    <section id="hero" className="relative animate-gradient-x my-bg overflow-hidden">
+      <div className="absolute h-dvh w-dvw top-0 left-0 z-10">
+        <img
+          src="/images/bg.png"
+          alt="background stars"
+          className="object-cover w-full h-full opacity-80"
+        />
       </div>
 
       <div className="hero-layout">
@@ -25,7 +42,7 @@ const Hero = () => {
           <div className="flex flex-col gap-7">
             <div className="hero-text">
               <h1>
-                Shaping
+                Crafting
                 <span className="slide">
                   <span className="wrapper">
                     {words.map((word, index) => (
@@ -44,17 +61,18 @@ const Hero = () => {
                   </span>
                 </span>
               </h1>
-              <h1>into Real Projects</h1>
-              <h1>that Deliver Results</h1>
+              <h1>into Functional Solutions</h1>
+              <h1>that Drive Real Results</h1>
             </div>
 
             <p className="text-white-50 md:text-xl relative z-10 pointer-events-none">
-              Hi, I’m Adrian, a developer based in Croatia with a passion for
-              code.
+              Hi, I’m Harshit — a developer based in India, focused on building
+              clean, efficient,
+              <br /> and user-first applications.
             </p>
 
             <Button
-              text="See My Work"
+              text="Check out my work"
               className="md:w-80 md:h-16 w-60 h-12"
               id="button"
             />
@@ -63,11 +81,18 @@ const Hero = () => {
 
         {/* RIGHT: 3D Model or Visual */}
         <figure>
-          <div className="hero-3d-layout">
-            <HeroExperience/>
+          <div
+            className="hero-3d-layout cursor-grab"
+            onMouseDown={handleMouseDown}
+            onMouseUp={handleMouseUp}
+          >
+            <DragonExperience />
+            {/* <HeroExperience /> */}
+            {/* <SolarExperience/> */}
           </div>
         </figure>
       </div>
+      <AnimatedCounter />
     </section>
   );
 };
