@@ -1,7 +1,7 @@
 import { OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { useMediaQuery } from "react-responsive";
-
+import Particles from "./Particles";
 import { Room } from "./Room";
 import { Suspense } from "react";
 import HeroLights from "./HeroLight";
@@ -23,9 +23,9 @@ const HeroExperience = () => {
         minPolarAngle={Math.PI / 5} // Minimum angle for vertical rotation
         maxPolarAngle={Math.PI / 2} // Maximum angle for vertical rotation
       />
-
       <Suspense fallback={null}>
         <HeroLights />
+        <Particles count={100} />
 
         <group
           scale={isMobile ? 0.7 : 1}

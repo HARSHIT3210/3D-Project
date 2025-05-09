@@ -50,14 +50,7 @@ const LogoIcon = ({ icon, name }) => {
 
 export default function LogoShowcase() {
   return (
-    <div className="relative my-bg">
-      <div className="absolute h-dvh w-dvw top-0 left-0 z-10">
-        <img
-          src="/images/bg.png"
-          alt="background stars"
-          className="object-cover w-full h-full opacity-80"
-        />
-      </div>
+    <div className="relative">
       {/* First row */}
       <div className="marquee h-52">
         <div className="marquee-box md:gap-12 gap-8">

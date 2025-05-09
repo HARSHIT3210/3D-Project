@@ -85,7 +85,7 @@ section {
   }
 
   .my-bg {
-    @apply bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500;
+    @apply bg-gradient-to-br from-[#151045] via-[#6659f6] to-[#1e1e20];
   }
   @keyframes gradient-x {
     0%,
@@ -98,7 +98,7 @@ section {
   }
   .animate-gradient-x {
     background-size: 200% 200%;
-    animation: gradient-x 10s ease infinite;
+    animation: gradient-x 25s ease infinite;
   }
 
   .hero-text {
@@ -260,7 +260,7 @@ section {
   }
 
   .timeline {
-    @apply absolute z-30 h-[110%] -top-10 w-14 md:w-28 bg-black;
+    @apply absolute z-30 h-[110%] -top-10 w-14 md:w-28 backdrop-blur-xl;
   }
 
   .timeline-logo {
@@ -315,7 +315,7 @@ section {
   }
 
   .footer {
-    @apply my-10 md:mt-20 mt-10 text-white-50 px-5 md:px-20 xl:px-20 flex items-center justify-center;
+    @apply md:mt-20 mt-10 text-white-50 px-5 md:px-20 xl:px-20 flex items-center justify-center;
 
     .footer-container {
       @apply grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-0 w-full;

@@ -8,12 +8,22 @@ Title: Dragon Glass
 */
 
 import React from 'react'
+import * as THREE from "three";
+
 import { useGLTF, useAnimations } from '@react-three/drei'
 
 export function DragonModel(props) {
   const group = React.useRef()
   const { nodes, materials, animations } = useGLTF('/models/dragon_glass.glb')
-  const { actions } = useAnimations(animations, group)
+  useAnimations(animations, group)
+
+   const sphere = new THREE.MeshPhongMaterial({
+      color: "#000",
+    });
+
+     const dragon = new THREE.MeshPhongMaterial({
+        color: "#000",
+      });
   return (
     <group ref={group} {...props} dispose={null}>
       <group name="Sketchfab_Scene">
@@ -140,7 +150,7 @@ export function DragonModel(props) {
                     <group name="Object_118" scale={0}>
                       <mesh name="polySurface5_000Shape_22_38" geometry={nodes.polySurface5_000Shape_22_38.geometry} material={materials.polySurface5_000Shape} />
                     </group>
-                    <group name="Object_120" scale={0}>
+                    <group name="Object_120" scale={1}>
                       <mesh name="polySurface5_000Shape_22_39" geometry={nodes.polySurface5_000Shape_22_39.geometry} material={materials.polySurface5_000Shape} />
                     </group>
                   </group>

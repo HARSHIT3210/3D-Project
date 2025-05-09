@@ -18,7 +18,7 @@ export function Room(props) {
   });
 
   const bodyMaterial = new THREE.MeshPhongMaterial({
-    color: "#FF29C1"
+    color: "#FF29C1",
   });
 
   const tableMaterial = new THREE.MeshPhongMaterial({

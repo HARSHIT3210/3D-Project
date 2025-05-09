@@ -44,24 +44,21 @@ const AppShowcase = () => {
   }, []);
 
   return (
-    <section className="relative my-bg animate-graident-x overflow-hidden">
-      <div className="absolute h-dvh w-dvw top-0 left-0 z-10">
-        <img
-          src="/images/bg.png"
-          alt="background stars"
-          className="object-cover w-full h-full opacity-80"
-        />
-      </div>
+    <section className="relative overflow-hidden">
       <div id="work" ref={sectionRef} className="app-showcase">
         <div className="w-full">
           <div className="showcaselayout">
             <div ref={rydeRef} className="first-project-wrapper">
               <div className="image-wrapper">
-                <img src="/images/pexels-andres-ayrton-6551434.jpg" alt="Ryde App Interface" />
+                <img
+                  src="/images/pexels-andres-ayrton-6551434.jpg"
+                  alt="Ryde App Interface"
+                />
               </div>
               <div className="font-serif text-content">
                 <h2>
-                  Growfit: <span className="font-normal">A Fitness & Nutrition App</span>
+                  Growfit:{" "}
+                  <span className="font-normal">A Fitness & Nutrition App</span>
                 </h2>
                 <p className="text-white-50 md:text-xl">
                   An app built with React Native, Expo, & TailwindCSS for a
