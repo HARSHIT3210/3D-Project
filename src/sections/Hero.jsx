@@ -69,13 +69,6 @@ const Hero = () => {
                 className="md:w-80 md:h-16 w-60 h-12"
                 id="button"
               />
-              <a
-              href="/Harshit_Resume.pdf"
-                className="bg-white-50 w-80 rounded-xl text-center place-content-center h-15 uppercase md:text-lg cursor-pointer text-black transition-all duration-500
-        group-hover:text-white-50 group-hover:-translate-x-5 xl:translate-x-0 -translate-x-5;"
-              >
-                Download CV
-              </a>
             </div>
           </div>
         </header>

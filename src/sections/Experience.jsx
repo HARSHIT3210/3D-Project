@@ -134,13 +134,13 @@ const Experience = () => {
                         <img
                           src={card.logoPath}
                           alt="logo"
-                          className="w-[50px] h-[50px]"
+                          className="md:w-[50px] w-[30px] h-[30px] md:h-[50px]"
                         />
                       </div>
                       <div>
                         <h1 className="font-semibold text-4xl">{card.title}</h1>
                         <p className="my-5 text-white-50">
-                          🗓️&nbsp;{card.date}
+                          Role : {card.role}
                         </p>
                         <p className="text-[#839CB5] italic">
                           Responsibilities

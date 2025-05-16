@@ -148,8 +148,8 @@ const expCards = [
     imgPath: "/images/logos/GrowFit Logo.png",
     logoPath: "/images/logos/GrowFit Logo.png",
     title: "GrowFit – A Gym & Health Management Solution",
+    role: "Frontend Developer",
     text: "Growfit",
-    date: "August 2023 - Present",
     responsibilities: [
       "Developed a comprehensive “Gym Management”  Web App with personalized workout plans, nutrition tracking and handling of gym members including various other features.",
       "Led Frontend Developement using NextJs and React, ensuring seamless integration accross web and mobile platforms.",
@@ -162,7 +162,7 @@ const expCards = [
     logoPath: "/images/logos/logo2.png",
     title: "PocketOps",
     text: "PocketOps",
-    date: "December 2024 - Present",
+    role: "Frontend Developer",
     responsibilities: [
       "Managed both Frontend And Backend , ensuring smooth integration of features like admin dashboard, payroll and task management.",
       "Built essential features such as Role Mapping, Authentication and CRUD APIs.",

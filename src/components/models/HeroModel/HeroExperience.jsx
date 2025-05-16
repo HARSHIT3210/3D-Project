@@ -6,7 +6,7 @@ import { Room } from "./Room";
 import { Suspense } from "react";
 import HeroLights from "./HeroLight";
 
-const HeroExperience = () => {
+export default function HeroExperience(){
   const isMobile = useMediaQuery({ query: "(max-width: 768px)" });
   const isTablet = useMediaQuery({ query: "(max-width: 1024px)" });
 
@@ -39,5 +39,3 @@ const HeroExperience = () => {
     </Canvas>
   );
 };
-
-export default HeroExperience;
