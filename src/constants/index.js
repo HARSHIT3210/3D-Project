@@ -11,10 +11,6 @@ const navLinks = [
     name: "Skills",
     link: "#skills",
   },
-  {
-    name: "Testimonials",
-    link: "#testimonials",
-  },
 ];
 
 const words = [
@@ -148,12 +144,12 @@ const techStackIcons = [
 const expCards = [
   {
     review:
-      "As the core developer on the GrowFit project, I was responsible for both frontend and backend development, ensuring seamless functionality and a clean, modern user experience.",
+      "Developed and maintained a platform focused on personalized fitness and nutrition tracking. The application aimed to help users set fitness goals, track workouts, and receive diet recommendations based on health data.",
     imgPath: "/images/logos/GrowFit Logo.png",
-    logoPath: "/images/logo1.png",
-    title: "Frontend Developer",
-    text: "rowfit",
-    date: "January 2023 - Present",
+    logoPath: "/images/logos/GrowFit Logo.png",
+    title: "GrowFit – A Gym & Health Management Solution",
+    text: "Growfit",
+    date: "August 2023 - Present",
     responsibilities: [
       "Developed a comprehensive “Gym Management”  Web App with personalized workout plans, nutrition tracking and handling of gym members including various other features.",
       "Led Frontend Developement using NextJs and React, ensuring seamless integration accross web and mobile platforms.",
@@ -161,16 +157,15 @@ const expCards = [
   },
   {
     review:
-      "Adrian’s contributions to Docker's web applications have been outstanding. He approaches challenges with a problem-solving mindset.",
+      "An end-to-end HRMS platform to streamline employee management, attendance tracking, leave applications, and payroll processes.",
     imgPath: "/images/logos/logo2.png",
-    logoPath: "/images/logo2.png",
-    title: "Full Stack Developer",
+    logoPath: "/images/logos/logo2.png",
+    title: "PocketOps",
     text: "PocketOps",
-    date: "June 2020 - December 2023",
+    date: "December 2024 - Present",
     responsibilities: [
-      "Led the development of Docker's web applications, focusing on scalability.",
-      "Worked with backend engineers to integrate APIs seamlessly with the frontend.",
-      "Contributed to open-source projects that were used with the Docker ecosystem.",
+      "Managed both Frontend And Backend , ensuring smooth integration of features like admin dashboard, payroll and task management.",
+      "Built essential features such as Role Mapping, Authentication and CRUD APIs.",
     ],
   },
 ];
@@ -230,7 +225,7 @@ const testimonials = [
     name: "Albert Flores",
     mentions: "@albertflores",
     review:
-      "Adrian was a pleasure to work with. He understood our requirements perfectly and delivered a website that exceeded our expectations. His skills in both frontend and backend dev are top-notch.",
+      "Adrian was a pleasure to work with. Hecsdcscsdcscsdc dsdcsdxaxas wedwedwe understood our requirements perfectly and delivered a website that exceeded our expectations. His skills in both frontend and backend dev are top-notch.",
     imgPath: "/images/client6.png",
   },
 ];
@@ -239,18 +234,17 @@ const socialImgs = [
   {
     name: "insta",
     imgPath: "/images/insta.png",
+    link: "https://www.instagram.com/harshit_mehta7",
   },
   {
     name: "fb",
     imgPath: "/images/fb.png",
-  },
-  {
-    name: "x",
-    imgPath: "/images/x.png",
+    link: "",
   },
   {
     name: "linkedin",
     imgPath: "/images/linkedin.png",
+    link: "https://www.linkedin.com/in/harshit-mehta-97294a32a",
   },
 ];
 

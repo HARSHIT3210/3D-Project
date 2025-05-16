@@ -47,22 +47,27 @@ const AppShowcase = () => {
     <section className="relative overflow-hidden">
       <div id="work" ref={sectionRef} className="app-showcase">
         <div className="w-full">
+          <div className="flex flex-col items-center gap-5">
+            <div>
+              <h1 className="font-semibold md:text-5xl text-3xl text-center">
+                My Projects
+              </h1>
+            </div>
+          </div>
           <div className="showcaselayout">
             <div ref={rydeRef} className="first-project-wrapper">
               <div className="image-wrapper">
-                <img
-                  src="/images/pexels-andres-ayrton-6551434.jpg"
-                  alt="Ryde App Interface"
-                />
+                <img src="/images/GrowFit.png" alt="Ryde App Interface" />
               </div>
-              <div className="font-serif text-content">
+              <div className="font-sans text-content">
                 <h2>
                   Growfit:{" "}
-                  <span className="font-normal">A Fitness & Nutrition App</span>
+                  <span className="font-normal">Gym Management Solution</span>
                 </h2>
                 <p className="text-white-50 md:text-xl">
-                  An app built with React Native, Expo, & TailwindCSS for a
-                  fast, user-friendly experience.
+                  A comprehensive Gym Management Web App with personalized
+                  workout plans, nutrition tracking and handling of gym members
+                  including various other features.
                 </p>
               </div>
             </div>
@@ -71,11 +76,18 @@ const AppShowcase = () => {
               <div className="project" ref={libraryRef}>
                 <div className="image-wrapper bg-[#FFEFDB]">
                   <img
-                    src="/images/project2.png"
+                    src="/images/logos/Poct_Logo.png"
                     alt="Library Management Platform"
                   />
                 </div>
-                <h2>The Library Management Platform</h2>
+                <h2>
+                  PocketOps:{" "}
+                  <span className="font-normal">The HRMS Solution</span>
+                </h2>
+                <p className="text-white-50 md:text-xl">
+                  A comprehensive HRMS web application designed for corporate
+                  organizations.
+                </p>
               </div>
 
               <div className="project" ref={ycDirectoryRef}>

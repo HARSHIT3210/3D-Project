@@ -1,10 +1,7 @@
-import { useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
-import TitleHeader from "../components/TitleHeader";
+import { useState } from "react";
 import ContactExperience from "../components/models/contact/contactComputer";
 
 const Contact = () => {
-  const formRef = useRef(null);
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({
     name: "",
@@ -19,37 +16,47 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true); // Show loading state
+    setLoading(true);
 
     try {
-      await emailjs.sendForm(
-        import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
-        formRef.current,
-        import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
-      );
+      const response = await fetch("https://formspree.io/f/xnndlloo", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(form),
+      });
 
-      // Reset form and stop loading
-      setForm({ name: "", email: "", message: "" });
+      if (response.ok) {
+        setForm({ name: "", email: "", message: "" });
+      } else {
+        console.error("Form submission error:", await response.text());
+      }
     } catch (error) {
-      console.error("EmailJS Error:", error); // Optional: show toast
+      console.error("Formspree Error:", error);
     } finally {
-      setLoading(false); // Always stop loading, even on error
+      setLoading(false);
     }
   };
 
   return (
     <section id="contact" className="flex-center section-padding">
       <div className="w-full h-full md:px-10 px-5">
-        <TitleHeader
-          title="Get in Touch – Let’s Connect"
-          sub="💬 Have questions or ideas? Let’s talk! 🚀"
-        />
+        <div className="flex flex-col items-center gap-5">
+          <div className="hero-badge">
+            <p>💬 Have questions or ideas? Let’s talk! 🚀</p>
+          </div>
+          <div>
+            <h1 className="font-semibold md:text-5xl text-3xl text-center">
+              Get in Touch – Let’s Connect
+            </h1>
+          </div>
+        </div>
+
         <div className="grid-12-cols mt-16">
           <div className="xl:col-span-5">
             <div className="flex-center card-border rounded-xl p-10">
               <form
-                ref={formRef}
                 onSubmit={handleSubmit}
                 className="w-full flex flex-col gap-7"
               >
@@ -106,9 +113,10 @@ const Contact = () => {
               </form>
             </div>
           </div>
+
           <div className="xl:col-span-7 min-h-96">
             <div className="bg-[#cd7c2e] w-full h-full hover:cursor-grab rounded-3xl overflow-hidden">
-            <ContactExperience/>
+              <ContactExperience />
             </div>
           </div>
         </div>

@@ -7,7 +7,7 @@ export const AnimatedCounter = () => {
     <div id="counter" className="padding-x-lg xl:mt-0 mt-32">
       <div className="mx-auto grid-3-cols">
         {counterItems.map((item, index) => (
-          <div className="bg-gray-600 border-1 shadow-2xl rounded-lg p-10 flex flex-col justify-center gap-2">
+          <div className="bg-black border-1 border-gray-200 shadow-2xl rounded-lg p-10 flex flex-col justify-center gap-2">
             <div
               key={index}
               className="counter-number text-white text-5xl font-bold mb-2"

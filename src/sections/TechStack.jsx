@@ -1,5 +1,4 @@
 import React from "react";
-import TitleHeader from "../components/TitleHeader";
 import { techStackIcons } from "../constants";
 import TechIcons from "../components/models/TechLogos/TechIcons";
 import { useGSAP } from "@gsap/react";
@@ -35,12 +34,19 @@ const TechStack = () => {
   });
 
   return (
-    <div id="skills" className="flex-center section-padding">
+    <div id="skills" className="flex-center px-5 md:px-10 mt-30">
       <div className="w-full h-full md:px-10 px-5">
-        <TitleHeader
-          title={"My Preferred Tech Stack"}
-          sub={"The skills i bring to the table"}
-        />
+        <div className="flex flex-col items-center gap-5">
+          <div className="hero-badge">
+            <p>The skills i bring to the table</p>
+          </div>
+          <div>
+            <h1 className="font-semibold md:text-5xl text-3xl text-center">
+              My Preferred Tech Stack
+            </h1>
+          </div>
+        </div>
+
         <div className="tech-grid">
           {techStackIcons.map((icon) => (
             <div
@@ -52,7 +58,7 @@ const TechStack = () => {
                 <div className="tech-icon-wrapper">
                   <TechIcons model={icon} />
                 </div>
-                <div className="padidng-x w-full">
+                <div className="padidng-x w-1/2">
                   <p>{icon.name}</p>
                 </div>
               </div>

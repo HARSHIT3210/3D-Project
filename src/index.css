@@ -85,9 +85,9 @@ section {
   }
 
   .my-bg {
-    @apply bg-gradient-to-br from-[#151045] via-[#6659f6] to-[#1e1e20];
+    @apply bg-gradient-to-r from-[#07075c] via-[#d906ce] to-[#07075c];
   }
-  @keyframes gradient-x {
+  /* @keyframes gradient-x {
     0%,
     100% {
       background-position: 0% 50%;
@@ -99,7 +99,7 @@ section {
   .animate-gradient-x {
     background-size: 200% 200%;
     animation: gradient-x 25s ease infinite;
-  }
+  } */
 
   .hero-text {
     @apply flex flex-col justify-center md:text-[60px] text-[30px] font-semibold relative z-10 pointer-events-none;
@@ -175,7 +175,7 @@ section {
     @apply w-full mt-20 px-5 md:px-20 py-10 md:py-20 flex items-center justify-center;
 
     .showcaselayout {
-      @apply flex xl:flex-row flex-col gap-10 justify-between;
+      @apply flex xl:flex-row flex-col gap-10 mt-10 justify-between;
     }
 
     .first-project-wrapper {
@@ -238,7 +238,7 @@ section {
     }
 
     .arrow-wrapper {
-      @apply group-hover:bg-white-50 size-10 rounded-full absolute right-10 top-1/2 
+      @apply group-hover:bg-white-50 size-10 rounded-full absolute right-11 top-1/2 
         -translate-y-1/2 flex justify-center items-center overflow-hidden;
 
       img {
@@ -260,7 +260,7 @@ section {
   }
 
   .timeline {
-    @apply absolute z-30 h-[110%] -top-10 w-14 md:w-28 backdrop-blur-xl;
+    @apply absolute z-30 h-[110%] -top-10 w-14 md:w-28 bg-[#a916b0] ;
   }
 
   .timeline-logo {

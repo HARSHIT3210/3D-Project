@@ -2,9 +2,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import Button from "../components/Button";
 import { words } from "../constants";
-import HeroExperience from "../components/models/HeroModel/HeroExperience";
 import { AnimatedCounter } from "../components/AnimatedCounter";
-import SolarExperience from "../components/models/solarModel/SolarExperience";
 import DragonExperience from "../components/models/DragonModel/DragonExperience";
 
 const Hero = () => {
@@ -29,9 +27,9 @@ const Hero = () => {
   return (
     <section id="hero" className="relative overflow-hidden">
       <div className="hero-layout">
-      <div className="absolute items-center w-full h-full flex ">
-        <img src="/images/bg.png" alt="" className="w-[40%] h-[70%]" />
-      </div>
+        <div className="absolute items-center w-full h-full flex ">
+          <img src="/images/bg.png" alt="" className="w-[40%] h-[70%]" />
+        </div>
         {/* LEFT: Hero Content */}
         <header className="flex flex-col justify-center md:w-full w-screen md:px-20 px-5">
           <div className="flex flex-col gap-7">
@@ -65,12 +63,20 @@ const Hero = () => {
               clean, efficient,
               <br /> and user-first applications.
             </p>
-
-            <Button
-              text="Check out my work"
-              className="md:w-80 md:h-16 w-60 h-12"
-              id="button"
-            />
+            <div className="flex gap-3">
+              <Button
+                text="see my work"
+                className="md:w-80 md:h-16 w-60 h-12"
+                id="button"
+              />
+              <a
+              href="/Harshit_Resume.pdf"
+                className="bg-white-50 w-80 rounded-xl text-center place-content-center h-15 uppercase md:text-lg cursor-pointer text-black transition-all duration-500
+        group-hover:text-white-50 group-hover:-translate-x-5 xl:translate-x-0 -translate-x-5;"
+              >
+                Download CV
+              </a>
+            </div>
           </div>
         </header>
 
@@ -82,8 +88,6 @@ const Hero = () => {
             onMouseUp={handleMouseUp}
           >
             <DragonExperience />
-            {/* <HeroExperience /> */}
-            {/* <SolarExperience/> */}
           </div>
         </figure>
       </div>

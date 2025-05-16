@@ -4,7 +4,7 @@ import { useMediaQuery } from "react-responsive";
 import { Suspense } from "react";
 import { SereneModel } from "./Quill_-_serene";
 
-const SereneExperience = () => {
+export default function SereneExperience() {
   const isMobile = useMediaQuery({ query: "(max-width: 768px)" });
   const isTablet = useMediaQuery({ query: "(max-width: 1024px)" });
 
@@ -44,6 +44,4 @@ const SereneExperience = () => {
       </Suspense>
     </Canvas>
   );
-};
-
-export default SereneExperience;
+}
