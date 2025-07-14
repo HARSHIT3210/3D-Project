@@ -4,6 +4,7 @@ import Button from "../components/Button";
 import { words } from "../constants";
 import { AnimatedCounter } from "../components/AnimatedCounter";
 import DragonExperience from "../components/models/DragonModel/DragonExperience";
+import HeroExperience from "../components/models/HeroModel/HeroExperience";
 
 const Hero = () => {
   useGSAP(() => {
@@ -80,7 +81,8 @@ const Hero = () => {
             onMouseDown={handleMouseDown}
             onMouseUp={handleMouseUp}
           >
-            <DragonExperience />
+            <HeroExperience/>
+            {/* <DragonExperience /> */}
           </div>
         </figure>
       </div>
