@@ -81,8 +81,8 @@ const Hero = () => {
             onMouseDown={handleMouseDown}
             onMouseUp={handleMouseUp}
           >
-            <HeroExperience/>
-            {/* <DragonExperience /> */}
+            {/* <HeroExperience/> */}
+            <DragonExperience />
           </div>
         </figure>
       </div>

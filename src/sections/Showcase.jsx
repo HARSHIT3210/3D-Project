@@ -57,12 +57,16 @@ const AppShowcase = () => {
           <div className="showcaselayout">
             <div ref={rydeRef} className="first-project-wrapper">
               <div className="image-wrapper">
-                <img src="/images/GrowFit.png" alt="Ryde App Interface" />
+                <img
+                  loading="lazy"
+                  src="/images/GrowFit.png"
+                  alt="Ryde App Interface"
+                />
               </div>
               <div className="font-sans text-content">
                 <h2>
                   Growfit:{" "}
-                  <span className="font-normal">Gym Management Solution</span>
+                  <span className="font-medium">Gym Management Solution</span>
                 </h2>
                 <p className="text-white-50 md:text-xl">
                   A comprehensive Gym Management Web App with personalized
@@ -74,27 +78,37 @@ const AppShowcase = () => {
 
             <div className="project-list-wrapper overflow-hidden">
               <div className="project" ref={libraryRef}>
-                <div className="image-wrapper bg-[#FFEFDB]">
+                <div className="p-2 rounded-2xl bg-[#FFEFDB]">
                   <img
-                    src="/images/logos/Poct_Logo.png"
-                    alt="Library Management Platform"
+                    loading="lazy"
+                    src="/images/project4.png"
+                    alt="AI Resume Analyzer"
+                    className="bg-cover"
                   />
                 </div>
                 <h2>
-                  PocketOps:{" "}
-                  <span className="font-normal">The HRMS Solution</span>
+                  Resulyzer:{" "}
+                  <span className="font-medium">An AI Resume Analyzer</span>
                 </h2>
                 <p className="text-white-50 md:text-xl">
-                  A comprehensive HRMS web application designed for corporate
-                  organizations.
+                  AI-powered tool designed to help job seekers optimize their
+                  resumes by providing instant, tailored feedback.
                 </p>
               </div>
 
               <div className="project" ref={ycDirectoryRef}>
                 <div className="image-wrapper bg-[#FFE7EB]">
-                  <img src="/images/project3.png" alt="YC Directory App" />
+                  <img
+                    loading="lazy"
+                    src="/images/logos/Poct_Logo.png"
+                    alt="Library Management Platform"
+                  />
                 </div>
-                <h2>YC Directory - A Startup Showcase App</h2>
+                <h2>PocketOps</h2>
+                <p>
+                  A comprehensive HRMS web application designed for corporate
+                  organizations.
+                </p>
               </div>
             </div>
           </div>
