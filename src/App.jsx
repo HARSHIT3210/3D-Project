@@ -1,119 +1,11 @@
 import { useEffect, useState } from "react";
+import { projects, experience, faqs, services } from "./constants/constant";
 
 const Arrow = ({ diagonal = false }) => (
   <svg viewBox="0 0 24 24" aria-hidden="true">
     <path d={diagonal ? "M6 18 18 6M8 6h10v10" : "M4 12h16m-6-6 6 6-6 6"} />
   </svg>
 );
-
-const projects = [
-  {
-    number: "01",
-    title: "GrowFit",
-    type: "SaaS platform",
-    services: "frontend, product engineering, architecture",
-    description:
-      "A multi-tenant fitness platform serving 20+ gyms and 10,000+ daily users.",
-    image: "/projects/growfit.png",
-    className: "project-green",
-    stats: ["Next.js", "Spring Boot", "RBAC"],
-  },
-  {
-    number: "02",
-    title: "PocketOps",
-    type: "HRMS / ERP",
-    services: "full-stack, dashboards, api integration",
-    description:
-      "A connected HR workspace for payroll, leave, people, and task management.",
-    image: "/projects/pocketops.png",
-    className: "project-peach",
-    stats: ["Angular", "Express.js", "MongoDB"],
-  },
-  {
-    number: "03",
-    title: "Resulyzer",
-    type: "AI product",
-    services: "product design, development, applied ai",
-    description:
-      "An AI resume analyzer that turns a static résumé into practical, tailored feedback.",
-    image: "/projects/resulyzer.png",
-    className: "project-lilac",
-    stats: ["React", "AI", "UX"],
-  },
-];
-
-const services = [
-  {
-    number: "01",
-    title: "Product engineering",
-    description:
-      "I turn product requirements into responsive, maintainable frontend systems that feel considered from the first click to the final workflow.",
-    tags: "React & Next.js, reusable components, state architecture, design systems",
-  },
-  {
-    number: "02",
-    title: "Full-stack delivery",
-    description:
-      "I connect interfaces to real systems—APIs, authentication, role-based access, data synchronization, and production debugging.",
-    tags: "Spring Boot, Node.js, REST APIs, PostgreSQL, AWS",
-  },
-  {
-    number: "03",
-    title: "AI workflows",
-    description:
-      "I design and evaluate agentic RAG and MCP workflows, testing where models fail and turning quality findings into reliable product behavior.",
-    tags: "agent evaluation, prompt design, RAG, LLM validation, failure analysis",
-  },
-];
-
-const experience = [
-  {
-    date: "Mar 2026 — now",
-    company: "AirDawg Labs",
-    role: "AI Agents / Software Engineer",
-    text: "Building and validating benchmark tasks for frontier models across agentic RAG and MCP workflows.",
-  },
-  {
-    date: "Dec 2025 — Mar 2026",
-    company: "Xelron AI",
-    role: "AI Agents / Software Engineer",
-    text: "Authored prompts and evaluated model outputs for correctness, instruction-following, and quality.",
-  },
-  {
-    date: "Aug 2023 — Feb 2025",
-    company: "eCreatorsTech",
-    role: "Software Engineer",
-    text: "Shipped multi-tenant SaaS products, integrated Spring Boot APIs, and resolved production issues from logs to UI.",
-  },
-];
-
-const faqs = [
-  {
-    question: "What kind of products do you build?",
-    answer:
-      "My strongest work is in multi-tenant SaaS, internal tools, dashboards, and AI-enabled web products. I’m equally comfortable joining an existing codebase or building a focused product from the ground up.",
-  },
-  {
-    question: "Can you work across frontend and backend?",
-    answer:
-      "Yes. I lead with React, Next.js, and TypeScript, and regularly work with Spring Boot, Node.js, REST APIs, PostgreSQL, MongoDB, and cloud deployments.",
-  },
-  {
-    question: "Do you have production SaaS experience?",
-    answer:
-      "Yes. I have built tenant-isolated applications, role-based interfaces, authentication flows, and dashboards used by thousands of daily users.",
-  },
-  {
-    question: "Are you available for freelance or remote work?",
-    answer:
-      "Yes. I’m open to thoughtful freelance collaborations, remote product engineering roles, and applied-AI work with clear goals and a strong team.",
-  },
-  {
-    question: "Where are you based?",
-    answer:
-      "I’m based in Kangra, Himachal Pradesh, and work remotely with teams around the world. I’m comfortable with asynchronous communication and clear ownership.",
-  },
-];
 
 const SectionLabel = ({ children }) => (
   <div className="section-label">
@@ -153,7 +45,9 @@ function App() {
       },
       { threshold: 0.12 },
     );
-    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+    document
+      .querySelectorAll(".reveal")
+      .forEach((element) => observer.observe(element));
 
     return () => {
       window.clearInterval(timer);
@@ -175,12 +69,25 @@ function App() {
         <a className="brand" href="#top" aria-label="Harshit Mehta, home">
           Harshit Mehta<span>.</span>
         </a>
-        <nav className={menuOpen ? "nav-links open" : "nav-links"} aria-label="Main navigation">
-          <a href="#work" onClick={closeMenu}>work</a>
-          <a href="#about" onClick={closeMenu}>about</a>
-          <a href="#experience" onClick={closeMenu}>experience</a>
-          <a href="#skills" onClick={closeMenu}>services</a>
-          <a href="#contact" onClick={closeMenu}>contact</a>
+        <nav
+          className={menuOpen ? "nav-links open" : "nav-links"}
+          aria-label="Main navigation"
+        >
+          <a href="#work" onClick={closeMenu}>
+            work
+          </a>
+          <a href="#about" onClick={closeMenu}>
+            about
+          </a>
+          <a href="#experience" onClick={closeMenu}>
+            experience
+          </a>
+          <a href="#skills" onClick={closeMenu}>
+            services
+          </a>
+          <a href="#contact" onClick={closeMenu}>
+            contact
+          </a>
         </nav>
         <a href="mailto:harshitmehta7.info@gmail.com" className="nav-cta">
           Let's talk <span>●</span>
@@ -239,11 +146,42 @@ function App() {
         <section className="work-section" id="work" aria-label="Selected work">
           {projects.map((project) => (
             <article className="project reveal" key={project.title}>
+              <div className="project-copy">
+                <div className="project-copy-top">
+                  <span className="project-number">{project.number}</span>
+                  <p>{project.type}</p>
+                </div>
+                <div className="project-copy-main">
+                  <h2>{project.title}</h2>
+                  <p>{project.description}</p>
+                </div>
+                <div className="project-copy-bottom">
+                  <div className="project-services">
+                    <span>scope</span>
+                    <p>{project.services}</p>
+                  </div>
+                  <div className="project-tags">
+                    {project.stats.map((stat) => (
+                      <span key={stat}>{stat}</span>
+                    ))}
+                  </div>
+                  <a
+                    href={project?.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="project-link"
+                  >
+                  visit <Arrow diagonal />
+                  </a>
+                </div>
+              </div>
               <div className={`project-visual ${project.className}`}>
-                <span className="project-number">{project.number}</span>
                 <div className="project-noise" />
                 {project.title === "PocketOps" ? (
-                  <div className="pocketops-showcase" aria-label="PocketOps project preview">
+                  <div
+                    className="pocketops-showcase"
+                    aria-label="PocketOps project preview"
+                  >
                     <div className="mock-sidebar">
                       <img src={project.image} alt="" />
                       <span />
@@ -260,49 +198,48 @@ function App() {
                         <div className="mock-avatar">HM</div>
                       </div>
                       <div className="mock-stats">
-                        <div><small>Employees</small><strong>124</strong></div>
-                        <div><small>On leave</small><strong>08</strong></div>
-                        <div><small>Open tasks</small><strong>19</strong></div>
+                        <div>
+                          <small>Employees</small>
+                          <strong>124</strong>
+                        </div>
+                        <div>
+                          <small>On leave</small>
+                          <strong>08</strong>
+                        </div>
+                        <div>
+                          <small>Open tasks</small>
+                          <strong>19</strong>
+                        </div>
                       </div>
                       <div className="mock-panel">
                         <span>Upcoming payroll</span>
                         <div className="mock-chart">
-                          <i /><i /><i /><i /><i /><i />
+                          <i />
+                          <i />
+                          <i />
+                          <i />
+                          <i />
+                          <i />
                         </div>
                       </div>
                     </div>
                   </div>
                 ) : (
-                  <div className={`browser-frame ${project.title === "Resulyzer" ? "browser-frame-small" : ""}`}>
+                  <div
+                    className={`browser-frame ${project.title === "Resulyzer" ? "browser-frame-small" : ""}`}
+                  >
                     <div className="browser-bar" aria-hidden="true">
-                      <span /><span /><span />
+                      <span />
+                      <span />
+                      <span />
                       <small>{project.title.toLowerCase()}.app</small>
                     </div>
-                    <img src={project.image} alt={`${project.title} project preview`} />
+                    <img
+                      src={project.image}
+                      alt={`${project.title} project preview`}
+                    />
                   </div>
                 )}
-                <div className="project-overlay">
-                  <h2>{project.title}</h2>
-                  <p>{project.description}</p>
-                  <a
-                    href="https://drive.google.com/file/d/1v36HPD3bq0PPDJUESPMqzm80HzAGkrPX/view?usp=drive_link"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="project-link"
-                  >
-                    click here for a demo <Arrow diagonal />
-                  </a>
-                </div>
-              </div>
-              <div className="project-caption">
-                <div>
-                  <h3>{project.title}</h3>
-                  <p>{project.type}</p>
-                </div>
-                <p>{project.services}</p>
-                <div className="project-tags">
-                  {project.stats.map((stat) => <span key={stat}>{stat}</span>)}
-                </div>
               </div>
             </article>
           ))}
@@ -312,20 +249,29 @@ function App() {
           <div className="section-rule" />
           <div className="section-heading reveal">
             <SectionLabel>about me</SectionLabel>
-            <h2>Engineer by craft.<br />Curious by nature.</h2>
+            <h2>
+              Engineer by craft.
+              <br />
+              Curious by nature.
+            </h2>
           </div>
           <div className="about-grid reveal">
             <div className="about-copy">
               <p>
-                I'm Harshit, a full-stack software engineer who cares about
-                the small decisions that make a product feel reliable.
+                I'm Harshit, a full-stack software engineer who cares about the
+                small decisions that make a product feel reliable.
               </p>
               <p>
                 I started in frontend engineering, moved deeper into product
-                architecture and APIs, and now build at the intersection of
-                SaaS and applied AI.
+                architecture and APIs, and now build at the intersection of SaaS
+                and applied AI.
               </p>
-              <a className="text-link" href="/resume.pdf" target="_blank" rel="noreferrer">
+              <a
+                className="text-link"
+                href="/resume.pdf"
+                target="_blank"
+                rel="noreferrer"
+              >
                 read my résumé <Arrow diagonal />
               </a>
             </div>
@@ -361,7 +307,9 @@ function App() {
                   <p>{item.role}</p>
                 </div>
                 <p className="experience-text">{item.text}</p>
-                <span className="experience-arrow"><Arrow diagonal /></span>
+                <span className="experience-arrow">
+                  <Arrow diagonal />
+                </span>
               </article>
             ))}
           </div>
@@ -404,7 +352,10 @@ function App() {
             <div className="faq-aside reveal">
               <div className="portrait-mark">HM</div>
               <p>Have something different in mind?</p>
-              <a className="button-pill" href="mailto:harshitmehta7.info@gmail.com">
+              <a
+                className="button-pill"
+                href="mailto:harshitmehta7.info@gmail.com"
+              >
                 Let's talk <Arrow />
               </a>
             </div>
@@ -414,8 +365,14 @@ function App() {
                 {faqs.map((faq, index) => {
                   const expanded = openFaq === index;
                   return (
-                    <div className={expanded ? "faq-item active" : "faq-item"} key={faq.question}>
-                      <button type="button" onClick={() => setOpenFaq(expanded ? -1 : index)}>
+                    <div
+                      className={expanded ? "faq-item active" : "faq-item"}
+                      key={faq.question}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaq(expanded ? -1 : index)}
+                      >
                         <span>{faq.question}</span>
                         <i>{expanded ? "−" : "+"}</i>
                       </button>
@@ -443,7 +400,10 @@ function App() {
                 <span className="availability-dot" />
                 <p>available for freelance & remote roles</p>
               </div>
-              <a className="button-pill large" href="mailto:harshitmehta7.info@gmail.com">
+              <a
+                className="button-pill large"
+                href="mailto:harshitmehta7.info@gmail.com"
+              >
                 Start a conversation <Arrow />
               </a>
             </div>
@@ -454,7 +414,9 @@ function App() {
       <footer className="footer section-pad">
         <div className="footer-top">
           <div>
-            <a className="brand" href="#top">Harshit Mehta<span>.</span></a>
+            <a className="brand" href="#top">
+              Harshit Mehta<span>.</span>
+            </a>
             <p>Kangra, Himachal Pradesh</p>
             <p className="clock">{time}</p>
           </div>
@@ -466,8 +428,20 @@ function App() {
               <a href="#skills">services</a>
             </div>
             <div>
-              <a href="https://www.linkedin.com/in/harshit-mehta-97294a32a" target="_blank" rel="noreferrer">linkedin</a>
-              <a href="https://github.com/HARSHIT3210" target="_blank" rel="noreferrer">github</a>
+              <a
+                href="https://www.linkedin.com/in/harshit-mehta-97294a32a"
+                target="_blank"
+                rel="noreferrer"
+              >
+                linkedin
+              </a>
+              <a
+                href="https://github.com/HARSHIT3210"
+                target="_blank"
+                rel="noreferrer"
+              >
+                github
+              </a>
               <a href="tel:+919015163197">+91 90151 63197</a>
               <button type="button" onClick={copyEmail}>
                 {copied ? "email copied" : "copy email"}
