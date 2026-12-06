@@ -14,7 +14,7 @@ const projects = [
     services: "frontend, product engineering, architecture",
     description:
       "A multi-tenant fitness platform serving 20+ gyms and 10,000+ daily users.",
-    image: "/images/growfit_dashboard_with_app_showcase.png",
+    image: "/projects/growfit.png",
     className: "project-green",
     stats: ["Next.js", "Spring Boot", "RBAC"],
   },
@@ -25,7 +25,7 @@ const projects = [
     services: "full-stack, dashboards, api integration",
     description:
       "A connected HR workspace for payroll, leave, people, and task management.",
-    image: "/images/logos/Poct_Logo.png",
+    image: "/projects/pocketops.png",
     className: "project-peach",
     stats: ["Angular", "Express.js", "MongoDB"],
   },
@@ -36,7 +36,7 @@ const projects = [
     services: "product design, development, applied ai",
     description:
       "An AI resume analyzer that turns a static résumé into practical, tailored feedback.",
-    image: "/images/project4.png",
+    image: "/projects/resulyzer.png",
     className: "project-lilac",
     stats: ["React", "AI", "UX"],
   },
@@ -242,7 +242,45 @@ function App() {
               <div className={`project-visual ${project.className}`}>
                 <span className="project-number">{project.number}</span>
                 <div className="project-noise" />
-                <img src={project.image} alt={`${project.title} project preview`} />
+                {project.title === "PocketOps" ? (
+                  <div className="pocketops-showcase" aria-label="PocketOps project preview">
+                    <div className="mock-sidebar">
+                      <img src={project.image} alt="" />
+                      <span />
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                    <div className="mock-main">
+                      <div className="mock-topbar">
+                        <div>
+                          <small>People operations</small>
+                          <strong>Good morning, Team</strong>
+                        </div>
+                        <div className="mock-avatar">HM</div>
+                      </div>
+                      <div className="mock-stats">
+                        <div><small>Employees</small><strong>124</strong></div>
+                        <div><small>On leave</small><strong>08</strong></div>
+                        <div><small>Open tasks</small><strong>19</strong></div>
+                      </div>
+                      <div className="mock-panel">
+                        <span>Upcoming payroll</span>
+                        <div className="mock-chart">
+                          <i /><i /><i /><i /><i /><i />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className={`browser-frame ${project.title === "Resulyzer" ? "browser-frame-small" : ""}`}>
+                    <div className="browser-bar" aria-hidden="true">
+                      <span /><span /><span />
+                      <small>{project.title.toLowerCase()}.app</small>
+                    </div>
+                    <img src={project.image} alt={`${project.title} project preview`} />
+                  </div>
+                )}
                 <div className="project-overlay">
                   <h2>{project.title}</h2>
                   <p>{project.description}</p>
@@ -287,7 +325,7 @@ function App() {
                 architecture and APIs, and now build at the intersection of
                 SaaS and applied AI.
               </p>
-              <a className="text-link" href="/Harshit_Resume.pdf" target="_blank" rel="noreferrer">
+              <a className="text-link" href="/resume.pdf" target="_blank" rel="noreferrer">
                 read my résumé <Arrow diagonal />
               </a>
             </div>
