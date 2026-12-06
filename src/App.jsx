@@ -247,12 +247,12 @@ function App() {
                   <h2>{project.title}</h2>
                   <p>{project.description}</p>
                   <a
-                    href="https://github.com/HARSHIT3210"
+                    href="https://drive.google.com/file/d/1v36HPD3bq0PPDJUESPMqzm80HzAGkrPX/view?usp=drive_link"
                     target="_blank"
                     rel="noreferrer"
                     className="project-link"
                   >
-                    view on github <Arrow diagonal />
+                    click here for a demo <Arrow diagonal />
                   </a>
                 </div>
               </div>
